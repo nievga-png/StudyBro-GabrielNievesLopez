@@ -1,0 +1,33 @@
+{
+  "name": "studybro-gabrielnieveslopez",
+  "version": "1.0.0",
+  "description": "",
+  "main": "database.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nievga-png/StudyBro-GabrielNievesLopez.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/nievga-png/StudyBro-GabrielNievesLopez/issues"
+  },
+  "homepage": "https://github.com/nievga-png/StudyBro-GabrielNievesLopez#readme",
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

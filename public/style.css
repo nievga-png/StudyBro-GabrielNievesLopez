@@ -1,0 +1,138 @@
+
+*
+{
+    box-sizing: border-box;
+}
+
+body
+{
+    margin: 0;
+    background-color: #d4d4d4;
+    color: #000000;
+    font-family: Arial, sans-serif;
+}
+
+.container
+{
+    width: 90%;
+    max-width: 450px;
+    margin: 60px auto;
+    padding: 25px;
+    background-color: #FFFFFF;
+}
+
+h1
+{
+    text-align: center;
+}
+
+h2
+{
+    text-align: center;
+}
+
+.subtitle
+{
+    text-align: center;
+    color: #555555;
+    margin-bottom: 25px;
+}
+
+label
+{
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+input
+{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+textarea
+{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-family: Arial, sans-serif;
+    resize: vertical;
+}
+
+button
+{
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+a
+{
+    color: #0000CC;
+}
+
+#signupSection p
+{
+    text-align: center;
+    margin-top: 20px;
+}
+
+#loginSection p
+{
+    text-align: center;
+    margin-top: 20px;
+}
+
+.hidden
+{
+    display: none;
+}
+
+#dashboard section
+{
+    margin-top: 30px;
+    padding: 15px;
+    border: 1px solid #cccccc;
+}
+
+.task
+{
+    background-color: #eeeeee;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.task h3
+{
+    margin-top: 0;
+}
+
+.task p
+{
+    white-space: pre-wrap;
+}
+
+.task button
+{
+    width: auto;
+    margin-right: 5px;
+}
+
+#aiSection
+{
+    margin-top: 30px;
+    padding: 15px;
+    background-color: #eeeeee;
+    border: 1px solid #cccccc;
+}
+
+#aiResult
+{
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #FFFFFF;
+    white-space: pre-wrap;
+}

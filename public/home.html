@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyBro - Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+
+            <h1>StudyBro</h1>
+
+            <p class="subtitle">Your personal study task organizer</p>
+
+        </header>
+
+        <main id="dashboard">
+
+            <h2>Your Tasks</h2>
+
+            <section>
+
+                <h3>Add a New Task</h3>
+
+                <form id="taskForm">
+
+                    <label for="taskTitle">Task Title</label>
+
+                    <input
+                        type="text"
+                        id="taskTitle"
+                        placeholder="Example: Study for Biology test"
+                        required
+                    >
+
+                    <label for="taskNotes">Notes</label>
+
+                    <textarea
+                        id="taskNotes"
+                        placeholder="Add details about what you need to do..."
+                        rows="4"
+                    ></textarea>
+
+                    <button type="submit">Add Task</button>
+
+                </form>
+
+            </section>
+
+            <section>
+
+                <h3>Your Task List</h3>
+
+                <div id="taskList">
+
+                    <p>Loading your tasks...</p>
+
+                </div>
+
+            </section>
+
+            <section id="aiSection">
+
+                <h3>StudyBro AI Assistant</h3>
+
+                <p>
+                    Let StudyBro summarize the notes from your unfinished tasks
+                    and suggest what you should focus on.
+                </p>
+
+                <button id="summarizeButton">
+                    Summarize My Notes
+                </button>
+
+                <div id="aiResult">
+
+                    <p>Your AI summary will appear here.</p>
+
+                </div>
+
+            </section>
+
+            <button id="logoutButton">Log Out</button>
+
+        </main>
+
+    </div>
+
+    <script src="home.js"></script>
+
+</body>
+
+</html>

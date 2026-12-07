@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StudyBro - Welcome</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>StudyBro</h1>
+        <p class="subtitle">Your personal study task organizer</p>
+
+        <div id="signupSection">
+
+            <h2>Create an Account</h2>
+
+            <form id="signupForm">
+
+                <label for="signupUsername">Username</label>
+                <input type="text" id="signupUsername" placeholder="Choose a username" required>
+
+                <label for="signupEmail">Email</label>
+                <input type="email" id="signupEmail" placeholder="Enter your email" required>
+
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" placeholder="Create a password" required>
+
+                <button type="submit">Sign Up</button>
+
+            </form>
+
+            <p>Already have an account?
+                <a href="#" id="showLogin">Log in</a>
+            </p>
+
+        </div>
+
+        <div id="loginSection" class="hidden">
+
+            <h2>Welcome Back!</h2>
+
+            <form id="loginForm">
+
+                <label for="loginEmail">Email</label>
+                <input type="text" id="loginEmail" placeholder="Email or username" required>
+
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+                <button type="submit">Log In</button>
+
+            </form>
+
+            <p>Don't have an account?
+                <a href="#" id="showSignup">Sign up</a>
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
