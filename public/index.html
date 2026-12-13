@@ -1,17 +1,25 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>StudyBro - Welcome</title>
+
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
     <div class="container">
 
+        <!-- page heading -->
+        <!-- signup form -->
         <h1>StudyBro</h1>
-        <p class="subtitle">Your personal study task organizer</p>
 
         <div id="signupSection">
 
@@ -20,24 +28,44 @@
             <form id="signupForm">
 
                 <label for="signupUsername">Username</label>
-                <input type="text" id="signupUsername" placeholder="Choose a username" required>
+
+                <input
+                    type="text"
+                    id="signupUsername"
+                    placeholder="Choose a username"
+                    required
+                >
 
                 <label for="signupEmail">Email</label>
-                <input type="email" id="signupEmail" placeholder="Enter your email" required>
+
+                <input
+                    type="email"
+                    id="signupEmail"
+                    placeholder="Enter your email"
+                    required
+                >
 
                 <label for="signupPassword">Password</label>
-                <input type="password" id="signupPassword" placeholder="Create a password" required>
+
+                <input
+                    type="password"
+                    id="signupPassword"
+                    placeholder="Create a password"
+                    required
+                >
 
                 <button type="submit">Sign Up</button>
 
             </form>
 
-            <p>Already have an account?
+            <p>
+                Already have an account?
                 <a href="#" id="showLogin">Log in</a>
             </p>
 
         </div>
 
+        <!-- login form -->
         <div id="loginSection" class="hidden">
 
             <h2>Welcome Back!</h2>
@@ -45,16 +73,29 @@
             <form id="loginForm">
 
                 <label for="loginEmail">Email</label>
-                <input type="text" id="loginEmail" placeholder="Email or username" required>
+
+                <input
+                    type="text"
+                    id="loginEmail"
+                    placeholder="Email or username"
+                    required
+                >
 
                 <label for="loginPassword">Password</label>
-                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required
+                >
 
                 <button type="submit">Log In</button>
 
             </form>
 
-            <p>Don't have an account?
+            <p>
+                Don't have an account?
                 <a href="#" id="showSignup">Sign up</a>
             </p>
 
@@ -62,6 +103,7 @@
 
     </div>
 
+    <!-- load the signup and login javascript -->
     <script src="script.js"></script>
 
 </body>

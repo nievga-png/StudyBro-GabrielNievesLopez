@@ -1,18 +1,21 @@
-// Load the private settings from our .env file
+// Load the private settings from the .env. import the packages, and import the database
 require("dotenv").config();
-
-// Import the packages we installed
 const express = require("express");
 const session = require("express-session");
 const bcrypt = require("bcrypt");
 const path = require("path");
-const { GoogleGenAI } = require("@google/genai");
+const
+{
+    GoogleGenAI
+} = require("@google/genai");
 
-// Import our database
 const db = require("./database");
 
-// Initialize Gemini client (reads GEMINI_API_KEY from environment)
-const ai = new GoogleGenAI({});
+// reads the API key from env 
+const ai = new GoogleGenAI(
+{
+}
+);
 
 // Validate and normalize the parsed JSON returned by Gemini
 function parseAndValidateStudySummary(rawText)
@@ -50,13 +53,30 @@ function parseAndValidateStudySummary(rawText)
         return null;
     }
 
-    const keyTopics = parsed.keyTopics
-        .filter((item) => typeof item === "string" && item.trim().length > 0)
-        .map((item) => item.trim());
+    // Store the valid key topics
+    const keyTopics = [];
 
-    const focusRecommendations = parsed.focusRecommendations
-        .filter((item) => typeof item === "string" && item.trim().length > 0)
-        .map((item) => item.trim());
+    for (let i = 0; i < parsed.keyTopics.length; i++)
+    {
+        if (typeof parsed.keyTopics[i] === "string" && parsed.keyTopics[i].trim() !== "")
+        {
+            keyTopics.push(parsed.keyTopics[i].trim());
+        }
+    }
+
+    // Store the valid study recommendations
+    const focusRecommendations = [];
+
+    for (let i = 0; i < parsed.focusRecommendations.length; i++)
+    {
+        if (
+            typeof parsed.focusRecommendations[i] === "string" &&
+            parsed.focusRecommendations[i].trim() !== ""
+        )
+        {
+            focusRecommendations.push(parsed.focusRecommendations[i].trim());
+        }
+    }
 
     if (focusRecommendations.length === 0)
     {
@@ -70,7 +90,7 @@ function parseAndValidateStudySummary(rawText)
     };
 }
 
-// Create the test account if it does not already exist
+// If it doesent exist then create the test account
 async function createTestAccount()
 {
     const existingUser = db.prepare(
@@ -90,22 +110,23 @@ async function createTestAccount()
     }
 }
 
-// Create the Express application
+// create the express application and set the port number
 const app = express();
-
-// Set the port number
 const PORT = process.env.PORT || 3000;
 
-// Allow the server to read JSON data
+// let the server read json data
 app.use(express.json());
 
-// Allow the server to read form data
-app.use(express.urlencoded({ extended: true }));
+// let the server read form data
+app.use(express.urlencoded(
+{
+    extended: true
+}));
 
-// Trust the hosting service's secure HTTPS connection
+// let the server know its using the hosting service's https connection
 app.set("trust proxy", 1);
 
-// Set up login sessions
+// set up login sessions
 app.use(session(
 {
     secret: process.env.SESSION_SECRET,
@@ -119,13 +140,13 @@ app.use(session(
     }
 }));
 
-// Show the signup and login page
+// show the signup and login page
 app.get("/", function(req, res)
 {
     res.sendFile(path.join(__dirname, "../public/index.html"));
 });
 
-// Only allow logged-in users to open the home page
+// only let logged-in users open the home page
 app.get("/home.html", function(req, res)
 {
     if (req.session.userId)
@@ -138,10 +159,10 @@ app.get("/home.html", function(req, res)
     }
 });
 
-// Make the other public files available to the browser
+// make the other public files available to the browser
 app.use(express.static(path.join(__dirname, "../public")));
 
-// Create a new account
+// create a new account
 app.post("/signup", async function(req, res)
 {
     try
@@ -150,7 +171,7 @@ app.post("/signup", async function(req, res)
         const email = req.body.email;
         const password = req.body.password;
 
-        // Check that all fields were entered
+        // check if all fields were filled in
         if (!username || !email || !password)
         {
             return res.status(400).json(
@@ -159,7 +180,7 @@ app.post("/signup", async function(req, res)
             });
         }
 
-        // Check the password length
+        // make sure the password is at least 8 characters
         if (password.length < 8)
         {
             return res.status(400).json(
@@ -168,17 +189,17 @@ app.post("/signup", async function(req, res)
             });
         }
 
-        // Check whether the username is already registered
+        // check if the username is already taken
         const existingUsername = db.prepare(
             "SELECT * FROM Users WHERE username = ?"
         ).get(username.trim());
 
-        // Check whether the email is already registered
+        // check if the email is already registered
         const existingEmail = db.prepare(
             "SELECT * FROM Users WHERE email = ?"
         ).get(email.trim().toLowerCase());
 
-        // Show an error if the username already exists
+        // show an error if the username is already taken
         if (existingUsername)
         {
             return res.status(400).json(
@@ -187,7 +208,7 @@ app.post("/signup", async function(req, res)
             });
         }
 
-        // Show an error if the email already exists
+        // show an error if the email is already registered
         if (existingEmail)
         {
             return res.status(400).json(
@@ -196,16 +217,16 @@ app.post("/signup", async function(req, res)
             });
         }
 
-        // Turn the password into a secure hash
+        // turn the password into a secure hash
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        // Save the new account in the database
+        // save the new account in the database
         const result = db.prepare(`
             INSERT INTO Users (username, email, password)
             VALUES (?, ?, ?)
         `).run(username.trim(), email.trim().toLowerCase(), hashedPassword);
 
-        // Create a new session for the user
+        // give the user a new session after creating the account
         req.session.regenerate(function(error)
         {
             if (error)
@@ -237,10 +258,10 @@ app.post("/signup", async function(req, res)
     }
     catch (error)
     {
-        // Show the error in the server terminal
+        // show the error in the server terminal
         console.log("Signup error:", error);
 
-        // Send an error message to the browser
+        // send an error message to the browser
         res.status(500).json(
         {
             message: "Something went wrong while creating your account."
@@ -248,7 +269,7 @@ app.post("/signup", async function(req, res)
     }
 });
 
-// Log in to an existing account
+// log in to an existing account
 app.post("/login", async function(req, res)
 {
     try
@@ -256,7 +277,7 @@ app.post("/login", async function(req, res)
         const email = req.body.email;
         const password = req.body.password;
 
-        // Check that both fields were entered
+        // check if both fields were filled in
         if (!email || !password)
         {
             return res.status(400).json(
@@ -269,7 +290,7 @@ app.post("/login", async function(req, res)
             "SELECT * FROM Users WHERE email = ? OR username = ?"
         ).get(email.trim().toLowerCase(), email.trim());
 
-        // Check whether the account exists
+        // check if the account exists
         if (!user)
         {
             return res.status(401).json(
@@ -278,7 +299,7 @@ app.post("/login", async function(req, res)
             });
         }
 
-        // Compare the entered password with the saved password hash
+        // check if the entered password matches the saved password
         const passwordMatches = await bcrypt.compare(password, user.password);
 
         if (!passwordMatches)
@@ -289,7 +310,7 @@ app.post("/login", async function(req, res)
             });
         }
 
-        // Create a new session for the user
+        // give the user a new session after logging in
         req.session.regenerate(function(error)
         {
             if (error)
@@ -321,10 +342,10 @@ app.post("/login", async function(req, res)
     }
     catch (error)
     {
-        // Show the error in the server terminal
+        // show the error in the server terminal
         console.log("Login error:", error);
 
-        // Send an error message to the browser
+        // send an error message to the browser
         res.status(500).json(
         {
             message: "Something went wrong while logging in."
@@ -332,7 +353,7 @@ app.post("/login", async function(req, res)
     }
 });
 
-// Log out of the account
+// log out of the account
 app.post("/logout", function(req, res)
 {
     req.session.destroy(function(error)
@@ -354,7 +375,7 @@ app.post("/logout", function(req, res)
     });
 });
 
-// Check whether someone is logged in
+// check if someone is logged in
 app.get("/api/session", function(req, res)
 {
     if (req.session.userId)
@@ -373,10 +394,10 @@ app.get("/api/session", function(req, res)
     }
 });
 
-// Get all tasks belonging to the logged-in user
+// get all tasks belonging to the logged-in user
 app.get("/api/tasks", function(req, res)
 {
-    // Check whether the user is logged in
+    // check if the user is logged in
     if (!req.session.userId)
     {
         return res.status(401).json(
@@ -385,7 +406,7 @@ app.get("/api/tasks", function(req, res)
         });
     }
 
-    // Find this user's tasks in the database
+    // find this user's tasks in the database
     const tasks = db.prepare(`
         SELECT * FROM Tasks
         WHERE user_id = ?
@@ -395,10 +416,10 @@ app.get("/api/tasks", function(req, res)
     res.json(tasks);
 });
 
-// Add a new task
+// add a new task
 app.post("/api/tasks", function(req, res)
 {
-    // Check whether the user is logged in
+    // check if the user is logged in
     if (!req.session.userId)
     {
         return res.status(401).json(
@@ -407,11 +428,11 @@ app.post("/api/tasks", function(req, res)
         });
     }
 
-    // Get the task information
+    // get the task information
     const title = req.body.title;
     const notes = req.body.notes;
 
-    // Check whether a title was entered
+    // make sure a title was entered
     if (!title || !title.trim())
     {
         return res.status(400).json(
@@ -420,7 +441,7 @@ app.post("/api/tasks", function(req, res)
         });
     }
 
-    // Save the task in the database
+    // save the task in the database
     const result = db.prepare(`
         INSERT INTO Tasks (user_id, title, notes)
         VALUES (?, ?, ?)
@@ -433,10 +454,10 @@ app.post("/api/tasks", function(req, res)
     });
 });
 
-// Mark a task as completed or unfinished
+// mark a task as completed or unfinished
 app.put("/api/tasks/:id/complete", function(req, res)
 {
-    // Check whether the user is logged in
+    // check if the user is logged in
     if (!req.session.userId)
     {
         return res.status(401).json(
@@ -445,7 +466,7 @@ app.put("/api/tasks/:id/complete", function(req, res)
         });
     }
 
-    // Find the task and make sure it belongs to this user
+    // find the task and make sure it belongs to this user
     const task = db.prepare(`
         SELECT * FROM Tasks
         WHERE id = ? AND user_id = ?
@@ -459,7 +480,7 @@ app.put("/api/tasks/:id/complete", function(req, res)
         });
     }
 
-    // Change the completion status
+    // switch the task between completed and unfinished
     let newStatus = 0;
 
     if (task.completed === 0)
@@ -467,7 +488,7 @@ app.put("/api/tasks/:id/complete", function(req, res)
         newStatus = 1;
     }
 
-    // Save the new status
+    // save the new status
     db.prepare(`
         UPDATE Tasks
         SET completed = ?
@@ -480,10 +501,10 @@ app.put("/api/tasks/:id/complete", function(req, res)
     });
 });
 
-// Edit a task
+// edit a task
 app.put("/api/tasks/:id", function(req, res)
 {
-    // Check whether the user is logged in
+    // check if the user is logged in
     if (!req.session.userId)
     {
         return res.status(401).json(
@@ -492,7 +513,7 @@ app.put("/api/tasks/:id", function(req, res)
         });
     }
 
-    // Get the new task information
+    // get the new task information
     const title = req.body.title;
     const notes = req.body.notes;
 
@@ -504,7 +525,7 @@ app.put("/api/tasks/:id", function(req, res)
         });
     }
 
-    // Update only a task belonging to this user
+    // update only a task belonging to this user
     const result = db.prepare(`
         UPDATE Tasks
         SET title = ?, notes = ?
@@ -525,10 +546,10 @@ app.put("/api/tasks/:id", function(req, res)
     });
 });
 
-// Delete a task
+// delete a task
 app.delete("/api/tasks/:id", function(req, res)
 {
-    // Check whether the user is logged in
+    // check if the user is logged in
     if (!req.session.userId)
     {
         return res.status(401).json(
@@ -537,7 +558,7 @@ app.delete("/api/tasks/:id", function(req, res)
         });
     }
 
-    // Delete only a task belonging to this user
+    // delete only a task belonging to this user
     const result = db.prepare(`
         DELETE FROM Tasks
         WHERE id = ? AND user_id = ?
@@ -557,9 +578,10 @@ app.delete("/api/tasks/:id", function(req, res)
     });
 });
 
-// Summarize unfinished study notes using the Gemini API
+// make a summary of the notes in unfinished tasks using gemini
 app.post("/api/summarize", async function(req, res)
 {
+    // check if the user is logged in
     if (!req.session.userId)
     {
         return res.status(401).json(
@@ -570,12 +592,14 @@ app.post("/api/summarize", async function(req, res)
 
     try
     {
+        // get all unfinished tasks from this user
         const tasks = db.prepare(`
             SELECT title, notes FROM Tasks
             WHERE user_id = ? AND completed = 0
             ORDER BY id DESC
         `).all(req.session.userId);
 
+        // collect the notes from all unfinished tasks
         let allNotes = "";
 
         for (let i = 0; i < tasks.length; i++)
@@ -595,11 +619,13 @@ app.post("/api/summarize", async function(req, res)
             });
         }
 
+        // put the notes together into a prompt for gemini
         const prompt =
             "Summarize these unfinished study task notes and suggest what to focus on first.\n\n" +
             "Unfinished task count: " + tasks.length + "\n\n" +
             allNotes;
 
+        // send the notes to gemini and ask for a study summary
         const response = await ai.models.generateContent(
         {
             model: "gemini-3.5-flash-lite",
@@ -615,6 +641,7 @@ app.post("/api/summarize", async function(req, res)
             }
         });
 
+        // check if gemini returned the information in the correct format
         const validated = parseAndValidateStudySummary(response.text);
 
         if (!validated)
@@ -636,20 +663,24 @@ app.post("/api/summarize", async function(req, res)
     {
         console.log("Gemini summarize error:", error);
 
-        const statusCode =
-            error && (error.status === 429 || error.statusCode === 429) ? 429 : 500;
+        // choose the error message based on what went wrong
+        let statusCode = 500;
+        let errorMessage = "Could not generate your study summary right now. Please try again.";
+
+        if (error && (error.status === 429 || error.statusCode === 429))
+        {
+            statusCode = 429;
+            errorMessage = "AI rate limit reached. Please wait a moment and try again.";
+        }
 
         return res.status(statusCode).json(
         {
-            message:
-                statusCode === 429
-                    ? "AI rate limit reached. Please wait a moment and try again."
-                    : "Could not generate your study summary right now. Please try again."
+            message: errorMessage
         });
     }
 });
 
-// Create the test account and start the server
+// create the test account and start the server
 createTestAccount().then(function()
 {
     app.listen(PORT, function()

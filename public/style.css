@@ -1,17 +1,20 @@
 
+/* make sizing easier to manage */
 *
 {
     box-sizing: border-box;
 }
 
+/* set the page background and text style */
 body
 {
     margin: 0;
-    background-color: #d4d4d4;
+    background-color: #c2ddee;
     color: #000000;
     font-family: Arial, sans-serif;
 }
 
+/* control the size and position of the main content */
 .container
 {
     width: 90%;
@@ -21,6 +24,7 @@ body
     background-color: #FFFFFF;
 }
 
+/* center the main headings */
 h1
 {
     text-align: center;
@@ -31,6 +35,7 @@ h2
     text-align: center;
 }
 
+/* style the subtitle */
 .subtitle
 {
     text-align: center;
@@ -38,6 +43,7 @@ h2
     margin-bottom: 25px;
 }
 
+/* style the form labels */
 label
 {
     display: block;
@@ -45,6 +51,7 @@ label
     margin-bottom: 5px;
 }
 
+/* style the text inputs */
 input
 {
     width: 100%;
@@ -52,6 +59,7 @@ input
     margin-bottom: 10px;
 }
 
+/* style the notes text area */
 textarea
 {
     width: 100%;
@@ -61,6 +69,7 @@ textarea
     resize: vertical;
 }
 
+/* style the buttons */
 button
 {
     width: 100%;
@@ -69,28 +78,33 @@ button
     cursor: pointer;
 }
 
+/* style the links */
 a
 {
     color: #0000CC;
 }
 
+/* center the text below the signup form */
 #signupSection p
 {
     text-align: center;
     margin-top: 20px;
 }
 
+/* center the text below the login form */
 #loginSection p
 {
     text-align: center;
     margin-top: 20px;
 }
 
+/* hide sections when they are not being used */
 .hidden
 {
     display: none;
 }
 
+/* the dashboard sections */
 #dashboard section
 {
     margin-top: 30px;
@@ -98,6 +112,7 @@ a
     border: 1px solid #cccccc;
 }
 
+/* add some style to each task */
 .task
 {
     background-color: #eeeeee;
@@ -115,12 +130,14 @@ a
     white-space: pre-wrap;
 }
 
+/* make buttons compact*/
 .task button
 {
     width: auto;
     margin-right: 5px;
 }
 
+/* the AI assistant stuff */
 #aiSection
 {
     margin-top: 30px;
@@ -129,6 +146,7 @@ a
     border: 1px solid #cccccc;
 }
 
+/* the place where the AI summary appears */
 #aiResult
 {
     margin-top: 20px;
