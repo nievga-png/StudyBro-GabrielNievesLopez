@@ -30,20 +30,20 @@ Database Schema:
 A SQLite database is used called studybro.db. It is used for user accounts and to store the user's tasks. There are two tables included, the users table and tasks table.
 
 Users Table:
-id - identification for each user which increases with each new user.
-username - the username of the user. (This must be filled in and there can be no duplicates)
-email - the users email address. (This must be filled in and there can be no duplicates)
-password - keeps a stored hashed password for security.
+- id - identification for each user which increases with each new user.
+- username - the username of the user. (This must be filled in and there can be no duplicates)
+- email - the users email address. (This must be filled in and there can be no duplicates)
+- password - keeps a stored hashed password for security.
 
 This table stores the information for each account. 
 
 Tasks Table: (To make sure tasks are attached to the correct account, every task is linked to a user with the user_id column. )
 
-id - unique identification for each task which increases with each task.
-user_id - identification for each user.
-title - the title of the task. (This must be filled in)
-notes - the notes for the task. Can be left empty.
-completed - 0 (unfinished) 1 (finished.) Keeps track of completion status for the task.
+- id - unique identification for each task which increases with each task.
+- user_id - identification for each user.
+- title - the title of the task. (This must be filled in)
+- notes - the notes for the task. Can be left empty.
+- completed - 0 (unfinished) 1 (finished.) Keeps track of completion status for the task.
 
 This table stores the tasks created by the users. 
 
